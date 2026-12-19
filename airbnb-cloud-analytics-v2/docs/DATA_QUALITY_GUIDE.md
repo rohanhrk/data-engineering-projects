@@ -1,0 +1,5 @@
+# Data quality guide
+
+Source staging permits repeated business keys because it stores versions. A repeat of identical values is safe; conflicting values with identical keys/timestamps are ambiguous and fail the source preflight. Bronze and Silver enforce one row per entity and relationships. Numeric ranges and accepted booking statuses are based on the provided sample. Source key reconciliation checks missing and unexpected keys; latest-version checks compare source maximum timestamps with Bronze. Fact reconciliation compares each booking's amounts with Silver and verifies historical dimension key coverage. SCD checks detect overlapping/invalid intervals and more or fewer than one current row. Generic tests and singular tests return failing records. Use `dbt test --store-failures` only if your role can create audit relations; these may contain sensitive fields.
+
+Offline checks validate the sample and generated batches; delta FK checks are deferred to merged warehouse tables. For an idempotency demonstration, record counts and snapshot version counts, run build again, and compare. These are validation procedures, not evidence of a live cloud run.

@@ -1,0 +1,32 @@
+{
+  "config_version": 1,
+  "seed": 42,
+  "as_of_date": "2026-11-01",
+  "counts": {
+    "business_units": 2,
+    "departments": 8,
+    "employees": 40,
+    "suppliers": 12,
+    "items": 30,
+    "warehouses": 6,
+    "requisition_headers": 120,
+    "requisition_lines": 280,
+    "purchase_order_headers": 100,
+    "purchase_order_lines": 240,
+    "receipt_headers": 120,
+    "receipt_lines": 240,
+    "invoice_headers": 130,
+    "invoice_lines": 260,
+    "payment_headers": 90,
+    "invoice_payment_allocations": 110
+  },
+  "scenarios": {
+    "duplicate_invoice_pairs": 2,
+    "invoice_reversals": 2,
+    "payment_reversals": 2,
+    "allocation_deallocations": 2,
+    "nonsettled_payments": 2,
+    "split_allocation_invoices": 4,
+    "late_invoice_documents": 3
+  }
+}

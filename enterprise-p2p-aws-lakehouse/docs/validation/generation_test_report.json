@@ -1,0 +1,170 @@
+{
+  "baseline": {
+    "manifest_sha256": "8f57ffcb671f5d498b9190e541c15ba08f44021cf72681bc287a64b858f0e9e2",
+    "schema_contract_sha256": "6e950cd205b9cfb66642a0894638e60635795c5093bb6cf11f0939fc1b5107a4",
+    "source_tables": 16,
+    "table_rows": {
+      "business_units": 8,
+      "departments": 40,
+      "employees": 500,
+      "invoice_headers": 6500,
+      "invoice_lines": 13000,
+      "invoice_payment_allocations": 5500,
+      "items": 1500,
+      "payment_headers": 4500,
+      "purchase_order_headers": 5000,
+      "purchase_order_lines": 12000,
+      "receipt_headers": 6000,
+      "receipt_lines": 12000,
+      "requisition_headers": 6000,
+      "requisition_lines": 14000,
+      "suppliers": 300,
+      "warehouses": 24
+    },
+    "total_rows": 86872
+  },
+  "currency_controls": {
+    "EUR": {
+      "eligible_po_net_amount": "55075419.30",
+      "original_invoice_gross_amount": "54960221.53",
+      "outstanding_invoice_amount": "5716711.40",
+      "posted_allocation_amount_signed": "43232475.22",
+      "posted_invoice_gross_signed": "48949186.62",
+      "settled_payment_amount_signed": "43621400.95",
+      "unapplied_cash_amount": "388925.73"
+    },
+    "INR": {
+      "eligible_po_net_amount": "166431199.27",
+      "original_invoice_gross_amount": "150249220.83",
+      "outstanding_invoice_amount": "16346467.76",
+      "posted_allocation_amount_signed": "116190571.60",
+      "posted_invoice_gross_signed": "132537039.36",
+      "settled_payment_amount_signed": "118803798.44",
+      "unapplied_cash_amount": "2613226.84"
+    },
+    "USD": {
+      "eligible_po_net_amount": "221348377.61",
+      "original_invoice_gross_amount": "183757225.98",
+      "outstanding_invoice_amount": "18086223.16",
+      "posted_allocation_amount_signed": "142850517.57",
+      "posted_invoice_gross_signed": "160936740.73",
+      "settled_payment_amount_signed": "144212763.20",
+      "unapplied_cash_amount": "1362245.63"
+    }
+  },
+  "deterministic_rerun": {
+    "byte_identical": true,
+    "files_compared": 17,
+    "mismatched_files": [],
+    "second_manifest_sha256": "8f57ffcb671f5d498b9190e541c15ba08f44021cf72681bc287a64b858f0e9e2"
+  },
+  "limitations": [
+    "Observed percentages include overlap and reversals and are not represented as exact targets when they differ.",
+    "The generator uses a SQLite disk spool; scenario ID arrays and master lookup IDs scale with record volume.",
+    "Custom invoice line counts must equal twice invoice header counts; incompatible count/scenario combinations fail explicitly.",
+    "Faker is version-pinned for reproducibility; real source updated_at values change when loader posting commands execute.",
+    "The scale-two smoke validates 173744 generated rows; it is not a measured million-row benchmark."
+  ],
+  "lint": {
+    "command": "ruff check data_generation/generators data_generation/generate_initial_data.py tests/test_generation.py",
+    "result": "passed"
+  },
+  "report_version": 1,
+  "runtime": {
+    "faker": "40.63.0",
+    "python": "3.12"
+  },
+  "scale_two_smoke": {
+    "internal_shape_and_decimal_financial_validation": "passed",
+    "manifest_sha256": "9cdc1b075bf5b26ee96c4b61bfc1d1777cadc078306edaf6eaba85013c251a16",
+    "postgresql_load_performed": false,
+    "source_tables": 16,
+    "total_rows": 173744,
+    "volume_scale": 2
+  },
+  "scenario_counts": {
+    "allocation_deallocations": 16,
+    "cancelled_purchase_order_ids": 150,
+    "duplicate_invoice_pairs": 32,
+    "fully_paid_invoice_ids": 4239,
+    "invoice_reversals": 16,
+    "late_business_date_invoice_ids": 24,
+    "modified_promise_po_line_ids": 575,
+    "multi_invoice_payment_ids": 1020,
+    "multi_po_invoice_ids": 645,
+    "partial_payment_invoice_ids": 1133,
+    "partial_receipt_po_line_ids": 2240,
+    "payment_reversals": 16,
+    "pending_inspection_po_line_ids": 560,
+    "po_ids_with_multiple_original_invoices": 467,
+    "rejected_receipt_po_line_ids": 560,
+    "unapplied_cash_payment_ids": 450,
+    "unpaid_posted_invoice_ids": 297,
+    "unreferenced_draft_requisition_ids": 200
+  },
+  "scenario_coverage": {
+    "cancelled_po_headers": {
+      "configured_target_percent": "3",
+      "denominator": 5000,
+      "numerator": 150,
+      "observed_percent": "3.0000"
+    },
+    "duplicate_candidate_original_invoice_documents": {
+      "configured_target_percent": "approximately 1",
+      "denominator": 6484,
+      "numerator": 64,
+      "observed_percent": "0.9870"
+    },
+    "partial_payment_eligible_posted_unreversed_originals": {
+      "configured_target_percent": "20",
+      "denominator": 5669,
+      "numerator": 1133,
+      "observed_percent": "19.9859"
+    },
+    "partial_receipt_eligible_po_lines": {
+      "configured_target_percent": "20",
+      "denominator": 11200,
+      "numerator": 2240,
+      "observed_percent": "20.0000"
+    },
+    "pending_inspection_eligible_po_lines": {
+      "configured_target_percent": "5",
+      "denominator": 11200,
+      "numerator": 560,
+      "observed_percent": "5.0000"
+    },
+    "po_with_multiple_original_invoices": {
+      "configured_target_percent": "10",
+      "denominator": 4600,
+      "numerator": 467,
+      "observed_percent": "10.1522"
+    },
+    "rejected_receipt_eligible_po_lines": {
+      "configured_target_percent": "5",
+      "denominator": 11200,
+      "numerator": 560,
+      "observed_percent": "5.0000"
+    }
+  },
+  "scope": "Phase 2 initial generation only; no AWS or DMS capture claim",
+  "seed": 42,
+  "synthetic_as_of_date": "2026-11-01",
+  "tests": {
+    "command": "python -m pytest tests/test_generation.py -q",
+    "coverage": [
+      "CSV hashes and schema columns",
+      "all configured FK references",
+      "repeat generation and seed variation",
+      "unsafe overwrite and invalid configuration rejection",
+      "invoice line arithmetic and scope",
+      "full reversal mirrors",
+      "allocation eligibility, caps and chronology for every root",
+      "receipt quantity, inspection and partial/rejected/pending scenarios",
+      "exact duplicate candidates and late business dates",
+      "independent CSV currency control totals"
+    ],
+    "failed": 0,
+    "passed": 9,
+    "runtime_seconds_reported": "0.50"
+  }
+}

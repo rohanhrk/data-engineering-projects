@@ -1,0 +1,1643 @@
+{
+  "contract_version": 1,
+  "postgresql_major": 17,
+  "schema": "p2p",
+  "column_order": "columns list order; shared timestamps last",
+  "timestamp_mutation": "BEFORE UPDATE preserves PK/created_at and stamps updated_at; CSV seed timestamps are preserved on INSERT only.",
+  "csv_null": "",
+  "supported_currencies": [
+    "INR",
+    "USD",
+    "EUR"
+  ],
+  "tables": {
+    "business_units": {
+      "primary_key": "business_unit_id",
+      "columns": [
+        {
+          "name": "business_unit_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "business_unit_code",
+          "type": "VARCHAR(30)",
+          "nullable": false
+        },
+        {
+          "name": "business_unit_name",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "country_code",
+          "type": "CHAR(2)",
+          "nullable": false
+        },
+        {
+          "name": "functional_currency_code",
+          "type": "CHAR(3)",
+          "nullable": false
+        },
+        {
+          "name": "business_timezone",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {},
+      "unique_constraints": [
+        [
+          "business_unit_code"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('ACTIVE', 'INACTIVE')"
+        ],
+        [
+          "currency",
+          "functional_currency_code IN ('INR', 'USD', 'EUR')"
+        ],
+        [
+          "country",
+          "country_code ~ '^[A-Z]{2}$'"
+        ],
+        [
+          "timezone",
+          "btrim(business_timezone) <> ''"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "departments": {
+      "primary_key": "department_id",
+      "columns": [
+        {
+          "name": "department_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "business_unit_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "department_code",
+          "type": "VARCHAR(30)",
+          "nullable": false
+        },
+        {
+          "name": "department_name",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "business_unit_id": "business_units.business_unit_id"
+      },
+      "unique_constraints": [
+        [
+          "business_unit_id",
+          "department_code"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('ACTIVE', 'INACTIVE')"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "employees": {
+      "primary_key": "employee_id",
+      "columns": [
+        {
+          "name": "employee_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "department_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "employee_number",
+          "type": "VARCHAR(30)",
+          "nullable": false
+        },
+        {
+          "name": "full_name",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "work_email",
+          "type": "VARCHAR(254)",
+          "nullable": false
+        },
+        {
+          "name": "job_role",
+          "type": "VARCHAR(60)",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "department_id": "departments.department_id"
+      },
+      "unique_constraints": [
+        [
+          "employee_number"
+        ],
+        [
+          "work_email"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('ACTIVE', 'INACTIVE')"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "suppliers": {
+      "primary_key": "supplier_id",
+      "columns": [
+        {
+          "name": "supplier_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "supplier_code",
+          "type": "VARCHAR(30)",
+          "nullable": false
+        },
+        {
+          "name": "legal_name",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "country_code",
+          "type": "CHAR(2)",
+          "nullable": false
+        },
+        {
+          "name": "default_currency_code",
+          "type": "CHAR(3)",
+          "nullable": false
+        },
+        {
+          "name": "payment_terms_days",
+          "type": "SMALLINT",
+          "nullable": false
+        },
+        {
+          "name": "tax_identifier",
+          "type": "VARCHAR(60)",
+          "nullable": true
+        },
+        {
+          "name": "contact_email",
+          "type": "VARCHAR(254)",
+          "nullable": true
+        },
+        {
+          "name": "bank_account_token",
+          "type": "VARCHAR(100)",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {},
+      "unique_constraints": [
+        [
+          "supplier_code"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('ACTIVE', 'ON_HOLD', 'INACTIVE')"
+        ],
+        [
+          "currency",
+          "default_currency_code IN ('INR', 'USD', 'EUR')"
+        ],
+        [
+          "terms",
+          "payment_terms_days >= 0"
+        ],
+        [
+          "country",
+          "country_code ~ '^[A-Z]{2}$'"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "items": {
+      "primary_key": "item_id",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "item_code",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        },
+        {
+          "name": "item_name",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "category_code",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        },
+        {
+          "name": "unit_of_measure",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {},
+      "unique_constraints": [
+        [
+          "item_code"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('ACTIVE', 'INACTIVE')"
+        ],
+        [
+          "uom",
+          "btrim(unit_of_measure) <> ''"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "warehouses": {
+      "primary_key": "warehouse_id",
+      "columns": [
+        {
+          "name": "warehouse_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "business_unit_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "warehouse_code",
+          "type": "VARCHAR(30)",
+          "nullable": false
+        },
+        {
+          "name": "warehouse_name",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "country_code",
+          "type": "CHAR(2)",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "business_unit_id": "business_units.business_unit_id"
+      },
+      "unique_constraints": [
+        [
+          "business_unit_id",
+          "warehouse_code"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('ACTIVE', 'INACTIVE')"
+        ],
+        [
+          "country",
+          "country_code ~ '^[A-Z]{2}$'"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "requisition_headers": {
+      "primary_key": "requisition_id",
+      "columns": [
+        {
+          "name": "requisition_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "business_unit_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "requisition_number",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        },
+        {
+          "name": "requester_employee_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "requested_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false
+        },
+        {
+          "name": "currency_code",
+          "type": "CHAR(3)",
+          "nullable": false
+        },
+        {
+          "name": "approved_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": true
+        },
+        {
+          "name": "approver_employee_id",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "business_unit_id": "business_units.business_unit_id",
+        "requester_employee_id": "employees.employee_id",
+        "approver_employee_id": "employees.employee_id"
+      },
+      "unique_constraints": [
+        [
+          "business_unit_id",
+          "requisition_number"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED', 'CANCELLED', 'CLOSED')"
+        ],
+        [
+          "currency",
+          "currency_code IN ('INR', 'USD', 'EUR')"
+        ],
+        [
+          "requested_at",
+          "isfinite(requested_at)"
+        ],
+        [
+          "approval",
+          "(approved_at IS NULL OR (isfinite(approved_at) AND approved_at >= requested_at)) AND (status <> 'APPROVED' OR (approved_at IS NOT NULL AND approver_employee_id IS NOT NULL))"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "requisition_lines": {
+      "primary_key": "requisition_line_id",
+      "columns": [
+        {
+          "name": "requisition_line_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "requisition_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "line_number",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "item_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "charge_department_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "requested_quantity",
+          "type": "NUMERIC(18,4)",
+          "nullable": false
+        },
+        {
+          "name": "estimated_unit_price",
+          "type": "NUMERIC(18,6)",
+          "nullable": false
+        },
+        {
+          "name": "required_by_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "requisition_id": "requisition_headers.requisition_id",
+        "item_id": "items.item_id",
+        "charge_department_id": "departments.department_id"
+      },
+      "unique_constraints": [
+        [
+          "requisition_id",
+          "line_number"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('OPEN', 'SOURCED', 'CANCELLED', 'CLOSED')"
+        ],
+        [
+          "line_number",
+          "line_number > 0"
+        ],
+        [
+          "quantity",
+          "requested_quantity > 0 AND requested_quantity < 'Infinity'::numeric"
+        ],
+        [
+          "price",
+          "(estimated_unit_price >= 0 AND estimated_unit_price < 'Infinity'::numeric)"
+        ],
+        [
+          "required_date",
+          "isfinite(required_by_date)"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "purchase_order_headers": {
+      "primary_key": "purchase_order_id",
+      "columns": [
+        {
+          "name": "purchase_order_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "business_unit_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "supplier_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "buyer_employee_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "po_number",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        },
+        {
+          "name": "currency_code",
+          "type": "CHAR(3)",
+          "nullable": false
+        },
+        {
+          "name": "ordered_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false
+        },
+        {
+          "name": "approved_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": true
+        },
+        {
+          "name": "agreed_payment_terms_days",
+          "type": "SMALLINT",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "business_unit_id": "business_units.business_unit_id",
+        "supplier_id": "suppliers.supplier_id",
+        "buyer_employee_id": "employees.employee_id"
+      },
+      "unique_constraints": [
+        [
+          "business_unit_id",
+          "po_number"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('DRAFT', 'APPROVED', 'OPEN', 'CLOSED', 'CANCELLED')"
+        ],
+        [
+          "currency",
+          "currency_code IN ('INR', 'USD', 'EUR')"
+        ],
+        [
+          "terms",
+          "agreed_payment_terms_days >= 0"
+        ],
+        [
+          "ordered_at",
+          "isfinite(ordered_at)"
+        ],
+        [
+          "approval",
+          "(approved_at IS NULL OR (isfinite(approved_at) AND approved_at >= ordered_at)) AND (status NOT IN ('APPROVED', 'OPEN', 'CLOSED') OR approved_at IS NOT NULL)"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": [
+        [
+          "ix_po_bu_ordered_at",
+          [
+            "business_unit_id",
+            "ordered_at"
+          ]
+        ]
+      ]
+    },
+    "purchase_order_lines": {
+      "primary_key": "purchase_order_line_id",
+      "columns": [
+        {
+          "name": "purchase_order_line_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "purchase_order_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "line_number",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "requisition_line_id",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "item_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "charge_department_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "warehouse_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "ordered_quantity",
+          "type": "NUMERIC(18,4)",
+          "nullable": false
+        },
+        {
+          "name": "unit_price",
+          "type": "NUMERIC(18,6)",
+          "nullable": false
+        },
+        {
+          "name": "line_discount_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "line_net_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "original_promised_date",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "promised_delivery_date",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "purchase_order_id": "purchase_order_headers.purchase_order_id",
+        "requisition_line_id": "requisition_lines.requisition_line_id",
+        "item_id": "items.item_id",
+        "charge_department_id": "departments.department_id",
+        "warehouse_id": "warehouses.warehouse_id"
+      },
+      "unique_constraints": [
+        [
+          "purchase_order_id",
+          "line_number"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('OPEN', 'CLOSED', 'CANCELLED')"
+        ],
+        [
+          "line_number",
+          "line_number > 0"
+        ],
+        [
+          "quantity",
+          "ordered_quantity > 0 AND ordered_quantity < 'Infinity'::numeric"
+        ],
+        [
+          "amounts",
+          "(unit_price >= 0 AND unit_price < 'Infinity'::numeric) AND (line_discount_amount >= 0 AND line_discount_amount < 'Infinity'::numeric) AND (line_net_amount >= 0 AND line_net_amount < 'Infinity'::numeric)"
+        ],
+        [
+          "net_equation",
+          "line_net_amount = round(ordered_quantity * unit_price - line_discount_amount, 2)"
+        ],
+        [
+          "promised_dates",
+          "(original_promised_date IS NULL OR isfinite(original_promised_date)) AND (promised_delivery_date IS NULL OR isfinite(promised_delivery_date))"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "receipt_headers": {
+      "primary_key": "receipt_id",
+      "columns": [
+        {
+          "name": "receipt_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "business_unit_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "supplier_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "warehouse_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "receipt_number",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        },
+        {
+          "name": "received_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "business_unit_id": "business_units.business_unit_id",
+        "supplier_id": "suppliers.supplier_id",
+        "warehouse_id": "warehouses.warehouse_id"
+      },
+      "unique_constraints": [
+        [
+          "business_unit_id",
+          "receipt_number"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('RECEIVED', 'INSPECTED', 'VOID')"
+        ],
+        [
+          "received_at",
+          "isfinite(received_at)"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "receipt_lines": {
+      "primary_key": "receipt_line_id",
+      "columns": [
+        {
+          "name": "receipt_line_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "receipt_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "purchase_order_line_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "line_number",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "received_quantity",
+          "type": "NUMERIC(18,4)",
+          "nullable": false
+        },
+        {
+          "name": "accepted_quantity",
+          "type": "NUMERIC(18,4)",
+          "nullable": false
+        },
+        {
+          "name": "rejected_quantity",
+          "type": "NUMERIC(18,4)",
+          "nullable": false
+        },
+        {
+          "name": "inspected_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": true
+        },
+        {
+          "name": "rejection_reason",
+          "type": "VARCHAR(100)",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "receipt_id": "receipt_headers.receipt_id",
+        "purchase_order_line_id": "purchase_order_lines.purchase_order_line_id"
+      },
+      "unique_constraints": [
+        [
+          "receipt_id",
+          "line_number"
+        ]
+      ],
+      "checks": [
+        [
+          "line_number",
+          "line_number > 0"
+        ],
+        [
+          "quantities",
+          "(received_quantity >= 0 AND received_quantity < 'Infinity'::numeric) AND (accepted_quantity >= 0 AND accepted_quantity < 'Infinity'::numeric) AND (rejected_quantity >= 0 AND rejected_quantity < 'Infinity'::numeric)"
+        ],
+        [
+          "inspection_quantity",
+          "accepted_quantity + rejected_quantity <= received_quantity"
+        ],
+        [
+          "rejection_reason",
+          "rejected_quantity = 0 OR (rejection_reason IS NOT NULL AND btrim(rejection_reason) <> '')"
+        ],
+        [
+          "inspected_at",
+          "inspected_at IS NULL OR isfinite(inspected_at)"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "invoice_headers": {
+      "primary_key": "invoice_id",
+      "columns": [
+        {
+          "name": "invoice_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "business_unit_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "supplier_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "supplier_invoice_number",
+          "type": "VARCHAR(80)",
+          "nullable": false
+        },
+        {
+          "name": "invoice_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "due_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "currency_code",
+          "type": "CHAR(3)",
+          "nullable": false
+        },
+        {
+          "name": "agreed_payment_terms_days",
+          "type": "SMALLINT",
+          "nullable": false
+        },
+        {
+          "name": "document_type",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "direction",
+          "type": "SMALLINT",
+          "nullable": false
+        },
+        {
+          "name": "reverses_invoice_id",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "net_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "tax_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "freight_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "gross_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "posted_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "business_unit_id": "business_units.business_unit_id",
+        "supplier_id": "suppliers.supplier_id",
+        "reverses_invoice_id": "invoice_headers.invoice_id"
+      },
+      "unique_constraints": [
+        [
+          "reverses_invoice_id"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('DRAFT', 'VALIDATED', 'ON_HOLD', 'APPROVED', 'POSTED', 'VOID')"
+        ],
+        [
+          "currency",
+          "currency_code IN ('INR', 'USD', 'EUR')"
+        ],
+        [
+          "terms",
+          "agreed_payment_terms_days >= 0"
+        ],
+        [
+          "document_direction",
+          "(document_type = 'INVOICE' AND direction = 1 AND reverses_invoice_id IS NULL) OR (document_type = 'REVERSAL' AND direction = -1 AND reverses_invoice_id IS NOT NULL AND reverses_invoice_id <> invoice_id)"
+        ],
+        [
+          "amounts",
+          "(net_amount >= 0 AND net_amount < 'Infinity'::numeric) AND (tax_amount >= 0 AND tax_amount < 'Infinity'::numeric) AND (freight_amount >= 0 AND freight_amount < 'Infinity'::numeric) AND gross_amount > 0 AND gross_amount < 'Infinity'::numeric"
+        ],
+        [
+          "gross_equation",
+          "gross_amount = net_amount + tax_amount + freight_amount"
+        ],
+        [
+          "business_dates",
+          "isfinite(invoice_date) AND isfinite(due_date) AND (document_type = 'REVERSAL' OR due_date >= invoice_date)"
+        ],
+        [
+          "posting",
+          "(posted_at IS NULL OR isfinite(posted_at)) AND (status <> 'POSTED' OR posted_at IS NOT NULL)"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": [
+        [
+          "ix_invoice_supplier_number_date",
+          [
+            "supplier_id",
+            "supplier_invoice_number",
+            "invoice_date"
+          ]
+        ],
+        [
+          "ix_invoice_bu_status_due",
+          [
+            "business_unit_id",
+            "status",
+            "due_date"
+          ]
+        ]
+      ]
+    },
+    "invoice_lines": {
+      "primary_key": "invoice_line_id",
+      "columns": [
+        {
+          "name": "invoice_line_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "invoice_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "line_number",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "purchase_order_line_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "item_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "reverses_invoice_line_id",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "invoiced_quantity",
+          "type": "NUMERIC(18,4)",
+          "nullable": false
+        },
+        {
+          "name": "unit_price",
+          "type": "NUMERIC(18,6)",
+          "nullable": false
+        },
+        {
+          "name": "line_discount_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "net_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "tax_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "allocated_freight_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "gross_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "invoice_id": "invoice_headers.invoice_id",
+        "purchase_order_line_id": "purchase_order_lines.purchase_order_line_id",
+        "item_id": "items.item_id",
+        "reverses_invoice_line_id": "invoice_lines.invoice_line_id"
+      },
+      "unique_constraints": [
+        [
+          "invoice_id",
+          "line_number"
+        ],
+        [
+          "reverses_invoice_line_id"
+        ]
+      ],
+      "checks": [
+        [
+          "line_number",
+          "line_number > 0"
+        ],
+        [
+          "quantity",
+          "invoiced_quantity > 0 AND invoiced_quantity < 'Infinity'::numeric"
+        ],
+        [
+          "amounts",
+          "(unit_price >= 0 AND unit_price < 'Infinity'::numeric) AND (line_discount_amount >= 0 AND line_discount_amount < 'Infinity'::numeric) AND (net_amount >= 0 AND net_amount < 'Infinity'::numeric) AND (tax_amount >= 0 AND tax_amount < 'Infinity'::numeric) AND (allocated_freight_amount >= 0 AND allocated_freight_amount < 'Infinity'::numeric) AND gross_amount > 0 AND gross_amount < 'Infinity'::numeric"
+        ],
+        [
+          "net_equation",
+          "net_amount = round(invoiced_quantity * unit_price - line_discount_amount, 2)"
+        ],
+        [
+          "gross_equation",
+          "gross_amount = net_amount + tax_amount + allocated_freight_amount"
+        ],
+        [
+          "reversal_not_self",
+          "reverses_invoice_line_id IS NULL OR reverses_invoice_line_id <> invoice_line_id"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": []
+    },
+    "payment_headers": {
+      "primary_key": "payment_id",
+      "columns": [
+        {
+          "name": "payment_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "business_unit_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "supplier_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "payment_reference",
+          "type": "VARCHAR(80)",
+          "nullable": false
+        },
+        {
+          "name": "payment_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "currency_code",
+          "type": "CHAR(3)",
+          "nullable": false
+        },
+        {
+          "name": "payment_method",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "payment_type",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "direction",
+          "type": "SMALLINT",
+          "nullable": false
+        },
+        {
+          "name": "reverses_payment_id",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "payment_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "settled_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "business_unit_id": "business_units.business_unit_id",
+        "supplier_id": "suppliers.supplier_id",
+        "reverses_payment_id": "payment_headers.payment_id"
+      },
+      "unique_constraints": [
+        [
+          "business_unit_id",
+          "payment_reference"
+        ],
+        [
+          "reverses_payment_id"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('DRAFT', 'PENDING', 'SETTLED', 'FAILED', 'VOID')"
+        ],
+        [
+          "currency",
+          "currency_code IN ('INR', 'USD', 'EUR')"
+        ],
+        [
+          "method",
+          "payment_method IN ('BANK_TRANSFER', 'ACH', 'CARD', 'CHEQUE')"
+        ],
+        [
+          "document_direction",
+          "(payment_type = 'DISBURSEMENT' AND direction = 1 AND reverses_payment_id IS NULL) OR (payment_type = 'REVERSAL' AND direction = -1 AND reverses_payment_id IS NOT NULL AND reverses_payment_id <> payment_id)"
+        ],
+        [
+          "amount",
+          "payment_amount > 0 AND payment_amount < 'Infinity'::numeric"
+        ],
+        [
+          "payment_date",
+          "isfinite(payment_date)"
+        ],
+        [
+          "settlement",
+          "(settled_at IS NULL OR isfinite(settled_at)) AND (status <> 'SETTLED' OR settled_at IS NOT NULL)"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": [
+        [
+          "ix_payment_bu_payment_date",
+          [
+            "business_unit_id",
+            "payment_date"
+          ]
+        ]
+      ]
+    },
+    "invoice_payment_allocations": {
+      "primary_key": "allocation_id",
+      "columns": [
+        {
+          "name": "allocation_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "identity": true
+        },
+        {
+          "name": "payment_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "invoice_id",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "allocation_reference",
+          "type": "VARCHAR(80)",
+          "nullable": false
+        },
+        {
+          "name": "allocated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false
+        },
+        {
+          "name": "allocated_amount",
+          "type": "NUMERIC(20,2)",
+          "nullable": false
+        },
+        {
+          "name": "direction",
+          "type": "SMALLINT",
+          "nullable": false
+        },
+        {
+          "name": "reverses_allocation_id",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMPTZ",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "foreign_keys": {
+        "payment_id": "payment_headers.payment_id",
+        "invoice_id": "invoice_headers.invoice_id",
+        "reverses_allocation_id": "invoice_payment_allocations.allocation_id"
+      },
+      "unique_constraints": [
+        [
+          "payment_id",
+          "allocation_reference"
+        ],
+        [
+          "reverses_allocation_id"
+        ]
+      ],
+      "checks": [
+        [
+          "status",
+          "status IN ('DRAFT', 'POSTED', 'VOID')"
+        ],
+        [
+          "amount",
+          "allocated_amount > 0 AND allocated_amount < 'Infinity'::numeric"
+        ],
+        [
+          "direction",
+          "(direction = 1 AND reverses_allocation_id IS NULL) OR (direction = -1 AND reverses_allocation_id IS NOT NULL AND reverses_allocation_id <> allocation_id)"
+        ],
+        [
+          "allocated_at",
+          "isfinite(allocated_at)"
+        ],
+        [
+          "timestamps",
+          "isfinite(created_at) AND isfinite(updated_at) AND updated_at >= created_at"
+        ]
+      ],
+      "lookup_indexes": [
+        [
+          "ix_allocation_invoice_status_at",
+          [
+            "invoice_id",
+            "status",
+            "allocated_at"
+          ]
+        ]
+      ]
+    }
+  }
+}

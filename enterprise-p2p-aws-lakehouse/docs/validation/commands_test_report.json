@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "suite": "tests/test_incremental.py",
+  "database_runtime": "PostgreSQL 17.10",
+  "tests_passed": 22,
+  "tests_failed": 0,
+  "duration_seconds": 5.34,
+  "lint": "ruff check passed for commands, incremental engine, incremental CLI and tests",
+  "format": "ruff format --check passed for the same four files",
+  "reproduction_command": "python scripts/with_local_postgres.py --base .local/command-tests --port 55434 -- python -m pytest tests/test_incremental.py -q",
+  "isolation": "Tests created their own randomly named database in a dedicated local cluster; the configured source database was not reset. The test database was dropped and the test cluster stopped after completion.",
+  "verified": [
+    "Finite decimal precision and timezone-aware operation timestamps",
+    "Read-only deterministic planning from unchanged source state",
+    "Exactly 100 and exactly 1000 business-row mutations with INSERT, UPDATE and DELETE",
+    "Atomic business mutations, event hashes and batch marker",
+    "Idempotent replay without duplicate source writes or event ledger rows",
+    "Same batch ID with a different plan rejected",
+    "Stale row hashes rejected before source writes",
+    "New allocations invalidate financial preconditions even when headers do not change",
+    "Long batch IDs with common prefixes do not collide in generated references",
+    "Failed final financial validation rolls back the complete batch and its ledger rows",
+    "Full invoice reversal mirrors both original lines and offsets active allocations",
+    "Full payment reversal offsets cash and active allocations",
+    "One-time deallocation preserves settled cash",
+    "Repeated reversals and reversals of reversals rejected",
+    "Invoice liability cap and independent payment cash cap enforced",
+    "Pending payment allocation rejected",
+    "Invalid receipt inspection chronology rolled back to its savepoint",
+    "Invalid business timezone rejected",
+    "Invoice posting uses the business-unit date across a UTC-midnight boundary",
+    "Two concurrent allocations of 80 against 95 outstanding allow exactly one writer"
+  ],
+  "limitations": [
+    "This report covers local PostgreSQL source commands and source CDC oracle records, not AWS DMS capture.",
+    "Global advisory serialization is an explicit pilot correctness tradeoff, not a production OLTP throughput claim.",
+    "Direct concurrent planner API callers must establish a repeatable-read or serializable snapshot; the CLI establishes repeatable-read read-only planning automatically.",
+    "Database identity sequences can have gaps after failed transactions; IDs are not required to be contiguous."
+  ]
+}

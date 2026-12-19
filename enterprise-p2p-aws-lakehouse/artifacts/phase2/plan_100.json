@@ -1,0 +1,1420 @@
+{
+  "at": "2026-11-02T12:00:00+00:00",
+  "batch_id": "incremental-100",
+  "commands": [
+    {
+      "arguments": {
+        "requisition_line_id": 14001
+      },
+      "command": "delete_draft_requisition_leaf",
+      "expected_mutations": 1,
+      "scenario": "separately_committed_safe_delete"
+    },
+    {
+      "arguments": {
+        "amount": "25.00",
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "invoice_id": 1,
+        "payment_id": 1760,
+        "reference": "INC-incremental-100-7cc7a553f287-ALLOC"
+      },
+      "command": "allocate_payment",
+      "expected_mutations": 1,
+      "scenario": "partial_payment_allocation"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 45,
+        "supplier_id": 5
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 90,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-08-18",
+        "purchase_order_line_id": 98
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "40.2100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 60,
+        "received_quantity": "40.2100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "invoice_line_id": 2080,
+        "unit_price": "925.620000"
+      },
+      "command": "edit_draft_invoice_line",
+      "expected_mutations": 2,
+      "scenario": "draft_invoice_edit"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "invoice_date": "2026-10-03",
+        "purchase_order_line_id": 86,
+        "reference": "INC-incremental-100-7cc7a553f287-L8"
+      },
+      "command": "create_late_draft_invoice",
+      "expected_mutations": 2,
+      "scenario": "late_business_invoice"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "6.9100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 13,
+        "received_quantity": "6.9100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-06-18",
+        "purchase_order_line_id": 64
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 45,
+        "supplier_id": 56
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "15.6100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 71,
+        "received_quantity": "15.6100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "invoice_line_id": 2400,
+        "unit_price": "925.620000"
+      },
+      "command": "edit_draft_invoice_line",
+      "expected_mutations": 2,
+      "scenario": "draft_invoice_edit"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 8,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "invoice_line_id": 800,
+        "unit_price": "925.620000"
+      },
+      "command": "edit_draft_invoice_line",
+      "expected_mutations": 2,
+      "scenario": "draft_invoice_edit"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 13,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 30,
+        "supplier_id": 64
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "invoice_line_id": 3279,
+        "unit_price": "185.630000"
+      },
+      "command": "edit_draft_invoice_line",
+      "expected_mutations": 2,
+      "scenario": "draft_invoice_edit"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "invoice_date": "2026-10-03",
+        "purchase_order_line_id": 35,
+        "reference": "INC-incremental-100-7cc7a553f287-L19"
+      },
+      "command": "create_late_draft_invoice",
+      "expected_mutations": 2,
+      "scenario": "late_business_invoice"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-09-06",
+        "purchase_order_line_id": 49
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 30,
+        "supplier_id": 8
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "invoice_date": "2026-10-03",
+        "purchase_order_line_id": 22,
+        "reference": "INC-incremental-100-7cc7a553f287-L22"
+      },
+      "command": "create_late_draft_invoice",
+      "expected_mutations": 2,
+      "scenario": "late_business_invoice"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 10,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-09-08",
+        "purchase_order_line_id": 14
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "16.2100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 84,
+        "received_quantity": "16.2100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "6.9200",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 13,
+        "received_quantity": "6.9200",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "invoice_line_id": 2559,
+        "unit_price": "207.900000"
+      },
+      "command": "edit_draft_invoice_line",
+      "expected_mutations": 2,
+      "scenario": "draft_invoice_edit"
+    },
+    {
+      "arguments": {
+        "invoice_line_id": 3919,
+        "unit_price": "712.510000"
+      },
+      "command": "edit_draft_invoice_line",
+      "expected_mutations": 2,
+      "scenario": "draft_invoice_edit"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 68,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "9.3100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 57,
+        "received_quantity": "9.3100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 30,
+        "supplier_id": 11
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 45,
+        "supplier_id": 76
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 24,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "67.8100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 10,
+        "received_quantity": "67.8100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "invoice_date": "2026-10-03",
+        "purchase_order_line_id": 71,
+        "reference": "INC-incremental-100-7cc7a553f287-L35"
+      },
+      "command": "create_late_draft_invoice",
+      "expected_mutations": 2,
+      "scenario": "late_business_invoice"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "17.7100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 39,
+        "received_quantity": "17.7100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-05-07",
+        "purchase_order_line_id": 100
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "invoice_date": "2026-10-03",
+        "purchase_order_line_id": 92,
+        "reference": "INC-incremental-100-7cc7a553f287-L38"
+      },
+      "command": "create_late_draft_invoice",
+      "expected_mutations": 2,
+      "scenario": "late_business_invoice"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-08-09",
+        "purchase_order_line_id": 61
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "37.5100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 11,
+        "received_quantity": "37.5100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 83,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 15,
+        "supplier_id": 86
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-03-21",
+        "purchase_order_line_id": 40
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "25.5100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 55,
+        "received_quantity": "25.5100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-05-13",
+        "purchase_order_line_id": 5
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 30,
+        "supplier_id": 16
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "32.7100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 99,
+        "received_quantity": "32.7100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "invoice_date": "2026-10-03",
+        "purchase_order_line_id": 100,
+        "reference": "INC-incremental-100-7cc7a553f287-L48"
+      },
+      "command": "create_late_draft_invoice",
+      "expected_mutations": 2,
+      "scenario": "late_business_invoice"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 92,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-02-21",
+        "purchase_order_line_id": 34
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-03-18",
+        "purchase_order_line_id": 44
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 0,
+        "supplier_id": 5
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "44.1100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 87,
+        "received_quantity": "44.1100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-06-23",
+        "purchase_order_line_id": 88
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-05-03",
+        "purchase_order_line_id": 77
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-03-17",
+        "purchase_order_line_id": 42
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 24,
+        "status": "OPEN"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-02-05",
+        "purchase_order_line_id": 25
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "31.5100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 7,
+        "received_quantity": "31.5100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "17.7200",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 39,
+        "received_quantity": "17.7200",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 15,
+        "supplier_id": 25
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "invoice_date": "2026-10-03",
+        "purchase_order_line_id": 50,
+        "reference": "INC-incremental-100-7cc7a553f287-L62"
+      },
+      "command": "create_late_draft_invoice",
+      "expected_mutations": 2,
+      "scenario": "late_business_invoice"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 0,
+        "supplier_id": 59
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 0,
+        "supplier_id": 4
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-02-22",
+        "purchase_order_line_id": 34
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 60,
+        "supplier_id": 98
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 0,
+        "supplier_id": 1
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "65.4100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 16,
+        "received_quantity": "65.4100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-08-12",
+        "purchase_order_line_id": 54
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 14,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 0,
+        "supplier_id": 49
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 34,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-08-13",
+        "purchase_order_line_id": 70
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 30,
+        "supplier_id": 32
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "payment_terms_days": 45,
+        "supplier_id": 12
+      },
+      "command": "update_supplier_terms",
+      "expected_mutations": 1,
+      "scenario": "supplier_terms"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-02-21",
+        "purchase_order_line_id": 35
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "invoice_line_id": 2640,
+        "unit_price": "925.620000"
+      },
+      "command": "edit_draft_invoice_line",
+      "expected_mutations": 2,
+      "scenario": "draft_invoice_edit"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "33.0100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 19,
+        "received_quantity": "33.0100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 2,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "accepted_quantity": "41.4100",
+        "inspected_at": "2026-11-02T12:00:00.000000+00:00",
+        "receipt_line_id": 61,
+        "received_quantity": "41.4100",
+        "rejected_quantity": "0.0000",
+        "rejection_reason": null
+      },
+      "command": "correct_receipt_line",
+      "expected_mutations": 1,
+      "scenario": "receipt_correction"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "invoice_date": "2026-10-03",
+        "purchase_order_line_id": 20,
+        "reference": "INC-incremental-100-7cc7a553f287-L81"
+      },
+      "command": "create_late_draft_invoice",
+      "expected_mutations": 2,
+      "scenario": "late_business_invoice"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "purchase_order_id": 86,
+        "status": "CLOSED"
+      },
+      "command": "update_po_status",
+      "expected_mutations": 1,
+      "scenario": "po_status"
+    },
+    {
+      "arguments": {
+        "promised_delivery_date": "2026-05-29",
+        "purchase_order_line_id": 93
+      },
+      "command": "revise_promised_date",
+      "expected_mutations": 1,
+      "scenario": "promised_date"
+    },
+    {
+      "arguments": {
+        "at": "2026-11-02T12:00:00.000000+00:00",
+        "invoice_date": "2026-10-03",
+        "purchase_order_line_id": 40,
+        "reference": "INC-incremental-100-7cc7a553f287-L84"
+      },
+      "command": "create_late_draft_invoice",
+      "expected_mutations": 2,
+      "scenario": "late_business_invoice"
+    }
+  ],
+  "financial_preconditions": [
+    {
+      "hash": "26ae2636b16a93a6a09345b367dcc34baee72b70a704a5ec6672ef34ac5d3b66",
+      "invoice_id": 1,
+      "payment_id": 1760
+    }
+  ],
+  "format_version": 1,
+  "kind": "incremental",
+  "mix": {
+    "draft_invoice_edit": 15,
+    "late_business_invoice": 10,
+    "po_status": 15,
+    "promised_date": 20,
+    "receipt_correction": 15,
+    "supplier_terms": 25
+  },
+  "note": "Late business dates are source fixtures; this does not simulate reordered CDC objects.",
+  "planned_operations": 100,
+  "preconditions": [
+    {
+      "hash": "21bce0953b5ec55270ec1d35546337adba70f5b879bcf8c74f00097d1fd8554b",
+      "record_id": 1,
+      "table_name": "invoice_headers"
+    },
+    {
+      "hash": "90b5127905a5600a76c372991e1f3616dbce133929f41d18f0b67c2a05345acd",
+      "record_id": 400,
+      "table_name": "invoice_headers"
+    },
+    {
+      "hash": "8582fd7642fc1cd5cdec99feb9c4beaab57352fa519595bfc4076dffc171e177",
+      "record_id": 1040,
+      "table_name": "invoice_headers"
+    },
+    {
+      "hash": "83e1f4fe4ce3abad1880d297676283c479c04ee2afe21c1bce1b971e8f5ebc8d",
+      "record_id": 1200,
+      "table_name": "invoice_headers"
+    },
+    {
+      "hash": "a1a228d7d6b9f7df5a3ed3e8085a857497c3f8896e4b43b40830d3922c2db4c6",
+      "record_id": 1280,
+      "table_name": "invoice_headers"
+    },
+    {
+      "hash": "07498fa8f86eafa68f5afd13fcde1c6da7c2236c8fed2b1bc41b28c181c40161",
+      "record_id": 1320,
+      "table_name": "invoice_headers"
+    },
+    {
+      "hash": "fd4a1ea6e0b4f931b50d8fe0dc834df7fdd6568e24efb74cafecc0c21ef37c52",
+      "record_id": 1640,
+      "table_name": "invoice_headers"
+    },
+    {
+      "hash": "1be331a1728cd58ed7cb93ec43663298e00f5e0e8ca7d7890a48c98c77d7f925",
+      "record_id": 1960,
+      "table_name": "invoice_headers"
+    },
+    {
+      "hash": "6d5a259d12b984560100acca378710b9792c8d6739ee5c76c2fea97390e35427",
+      "record_id": 800,
+      "table_name": "invoice_lines"
+    },
+    {
+      "hash": "0cfc4139dbe2207e5e263ef2ee26269655f444f2af51e86d54758b7d0b821f2a",
+      "record_id": 2080,
+      "table_name": "invoice_lines"
+    },
+    {
+      "hash": "e9c6b6534e96be1da0440fde689fb6a70296e04efd90c61e9f0444d7fedfa0d4",
+      "record_id": 2400,
+      "table_name": "invoice_lines"
+    },
+    {
+      "hash": "c08b21b5f60c7e97959895cff976564315cd0c7ead3ec8043ca276f20d23abc8",
+      "record_id": 2559,
+      "table_name": "invoice_lines"
+    },
+    {
+      "hash": "b96ba34bc2eede44161831cd6cf7740ea89e4d9987cac3da5366f375eeb2a461",
+      "record_id": 2640,
+      "table_name": "invoice_lines"
+    },
+    {
+      "hash": "e2780c743ce6fb3025b18add2f18bd00e0059598957615bbfd784280cfdb1434",
+      "record_id": 3279,
+      "table_name": "invoice_lines"
+    },
+    {
+      "hash": "2d6b39ec052c3313ca3b2db78e065b0e88296cd9287adb1d45d9aae2eac32081",
+      "record_id": 3919,
+      "table_name": "invoice_lines"
+    },
+    {
+      "hash": "409a740a3d6c38f94e4c23ec42e56bae7cd47d29c0fb4ece30423d10058b2401",
+      "record_id": 1760,
+      "table_name": "payment_headers"
+    },
+    {
+      "hash": "28462551a2c5317c0c896a06c6b5dcc1ca5c590d8516afdceb8e4eebcc71c28d",
+      "record_id": 2,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "c89bdcb61646a62776bb333a7af6b2a418f941a0cd7bc1a440cfa8d75ba21bf3",
+      "record_id": 7,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "938944ab010f57160229e5ab1f6d769e0865c9a3322b7c1f2decc1b4a25488a8",
+      "record_id": 8,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "4e1cadb73029153d3d3fcdca08d4fd6b1e783877c3d584290339ae2fc83baafc",
+      "record_id": 10,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "55315e8ff849aa4f8d5764604407cd228f45fc6881aaaa56c660c4c684bbdd7a",
+      "record_id": 12,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "72ffdc935c88ce1fde3c235faa5250b055ec5e78696f8287c349fdab1a0f8180",
+      "record_id": 13,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "29a03e48c36ffa68cf7d9c649101a276a44d663d36b7f4183fc6cafadd4c9b88",
+      "record_id": 14,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "60f33576930c823f745bb716e44161ed4f2d18d7d5e201e6af4b6de16cb56102",
+      "record_id": 17,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "943aba40d88f2d676d04a6bc51898d6ca6749a148ffe2921952f0ca5f5946dfe",
+      "record_id": 24,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "f920db32028e62b7ab511ff35bb8bc39dc129eda202e8fbcbb32f7d4137ad780",
+      "record_id": 29,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "96e33a419e1865c979012a13152e8a89fcff91ef0898f79c2c1382297e3939cd",
+      "record_id": 31,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "58adfbd2d6a278637e002d4b828e70eda9a3940310befe109c479e491205e3c3",
+      "record_id": 34,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "022133ab1739923b0040995c8cdd754675ecebe48b4ab6d2f86c4401964d5b26",
+      "record_id": 68,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "7b4a5884755a63664b8ed6bf6f6873c4cd1a6501c09a30a6fd2c86e58c4dba18",
+      "record_id": 83,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "dbd8f3266ae070bf9cd189884084f0118c6471792bfa8815db4ca74cd95e89a9",
+      "record_id": 86,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "412bd0281474b59645475b88ee185ab21f6f23421d14d2a7568536351ef9d8ff",
+      "record_id": 90,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "19c9f66f96d7cd05d0e758b815bce64022c16cc35a6ff85064f69203578e0da2",
+      "record_id": 92,
+      "table_name": "purchase_order_headers"
+    },
+    {
+      "hash": "22bfaf829cc3926901cfc939702dd224bbba17b12d9eac3b7781350aec2ab92f",
+      "record_id": 5,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "22ad00c8950739ada43f751971828d782829da845bdbdb1efb049daed1b093bb",
+      "record_id": 14,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "802fb8dbf15f1584c798b60cb544646c9b8c2ad83d1bd4ddea2fddc527baa95e",
+      "record_id": 20,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "e1f536deca6d08b3010b7c4cb0a1c72e581296624521f5fc49cb53d467c23aa7",
+      "record_id": 22,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "a7b22db2560b4d75794fe05d75f38b30dcb231566c848cb39fdddedb31c40e2e",
+      "record_id": 25,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "17302fd6ab69d2d5723b6778f658bcdfdc019066a8bb760b2a17349622bf4e99",
+      "record_id": 34,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "e5ecc37bfa6dd14370861cc1a88791c993222c893a0188ed2753b09db53b5582",
+      "record_id": 35,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "acd4602a2a91ec3ddacb4dc26a3f793797a8b3e414b0336becfaf0f7bbe5da5d",
+      "record_id": 40,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "5c1212c7e77c7f849a1456d7c3c981167ff37c1b8a1e97acbc939e44368d72df",
+      "record_id": 42,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "5320311e78e3f5ffca3857957faa9275250eb4be10bff8ccc4e051bf67e78c5d",
+      "record_id": 44,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "21000431d0c83aead37f3653f61cce8c46b74640746195e43176ac0d8664c6b4",
+      "record_id": 49,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "c3b61ade9aa596eaf6da7eda457ebf9d52e1135930672ed0d895fa2932e1b184",
+      "record_id": 50,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "954a1a66f4e47005c931a339784f06175561fab49dd2ea3130742684d1304429",
+      "record_id": 54,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "10e50db61d89e3d8fdecb5d592be522c2219957e36af3da841a6777dcc9e5977",
+      "record_id": 61,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "2f18abdc592cce34bf7135ba10f64d7641d5443aa788b167d3e0da44a00e0940",
+      "record_id": 64,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "1b7890b97a0afe955a1b50876e8aebd14cdf4717f722381c7189ccb4b56f0e8f",
+      "record_id": 70,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "2ae3540b375361913f57fefaf7f70afaea4ad511dd22d5ee497c8ed2fd35218a",
+      "record_id": 71,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "87a757a6010fa477dab2dddf478d50efc10d93c2ff956c611c7dfaeedbc9fbb9",
+      "record_id": 77,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "96c7b5a12e1ca92a19d866451de74d0ce68000d8e4ae47827b20ff7559071fdc",
+      "record_id": 86,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "58f065ea4f23d7ff3420749ba878aaf7a900df6bf3e1e38278df0fca5b26212c",
+      "record_id": 88,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "51b97f75959d0e241a9bdfda44fab27c6cd895c188cde9b8ff3fd03456d3cba0",
+      "record_id": 92,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "4aef42a51cec8700f6dc634247a11094b6edbdb92d8c1b530cdcb762c5c0fa73",
+      "record_id": 93,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "f3e05a1f89e51eb4f50e04e837e301b6e16f45d1718f7ca5dd460d6667312646",
+      "record_id": 98,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "7be3ea5603b79bab39822c38a5f863dd974169f0cde2af5ee3c374a6571d9d96",
+      "record_id": 100,
+      "table_name": "purchase_order_lines"
+    },
+    {
+      "hash": "47f841d31006c8f1e6c03453776446f9811101134c60cd326870487e0aee5792",
+      "record_id": 4,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "a6482ef09baaaae0015c41f339ee7f346d3ebaf5e8883b9bb5f6557b56084a7a",
+      "record_id": 5,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "81f2b43b70092cee9dbefed297469a29e58a4a503753a413a69d4815e09dbf67",
+      "record_id": 6,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "0ab783e863411686e7734ad4332fa6b39de58aa06035e49373e40b7025e336b0",
+      "record_id": 7,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "45d855a2172d3593ab27fde000ee2d12d79f8d13e23e37c08144c836c9b93a42",
+      "record_id": 8,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "26e8b391b90526fa043afc9ad1ce0b47fa8fc501be3c0bf9bb188b9bd89e6b6b",
+      "record_id": 10,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "2ad03a4772f3b3e4e268680d828a249cf5e24988b5324835403925a38fffb762",
+      "record_id": 20,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "cd80469bb4e4752575eecb0c363296274711657c69b2e82fc8e058c287dd5141",
+      "record_id": 28,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "1bad6a3b2998a53551be5bba81baf5be228f723b13f679dcfe4b794ba4466954",
+      "record_id": 29,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "1d6e4eb52751407ab260f4f51f900b3cc75cd2af5e408373f84d8a0b978a8ae1",
+      "record_id": 30,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "80f6b8bebf42abf5e6413a1b5d550916cf483657fb5f5a282ce374955be8baf8",
+      "record_id": 31,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "b24b134efd395afd3ff2a678ec56d5cae87df6e52e5492107faf62696002f903",
+      "record_id": 36,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "dcd3b5ff5c103a7cec00e463c0e2d8f5f6079fe2cecda06a7685bf30df5e97f9",
+      "record_id": 42,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "35c8196732d341cc2df9c7f02332b218e2a5f43d402ee49e345531b356abfe0d",
+      "record_id": 44,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "a41f90c0aded1fc8b3bac416e12e11d5592420dbd439b063c3551a7ab44b319c",
+      "record_id": 50,
+      "table_name": "receipt_headers"
+    },
+    {
+      "hash": "31b5c6eff0f0d09e099b4457422badf17645b9cd1161cc9ae99e43b4f9f70d81",
+      "record_id": 7,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "3974122d6984af697070d88cd7cebce41ea0b5cc6126685a085ed632d22fab5f",
+      "record_id": 10,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "200d66f8190f36eff73fbdc001c290758d1a30c84d7c931e8d81295745dc87c5",
+      "record_id": 11,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "ab46ed383e50376ad74255cc3d3141dade9edaf31031f74ab5483a6c7fba9f4a",
+      "record_id": 13,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "ab119e9d7f4ee3688247d9ea5a71d2cfead34c81e0084925500083b13153a6db",
+      "record_id": 16,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "8ea7a318fc284605dd1a1a1e040043e9d4137eb964b80dc79c5dbcf83d67cda5",
+      "record_id": 19,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "b36dbfce2388f64d6c6210669d92ca8b498a7e2d5e9b36f890ea141e5bffaed6",
+      "record_id": 39,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "3b5924641745b7dafc4b2b11f84314b45798b225c46f7df536ffdb6b8062eb83",
+      "record_id": 55,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "44ca1cf7dca063c070e5a3b37e979ff2e758fe7af690bd128d93b7889ab85f1a",
+      "record_id": 57,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "15fe213e226bab221479f82fe3a5ec7cd5d8c16bb718caab5506b05c0ac31499",
+      "record_id": 60,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "a5d6de3b3f8939540c863da303b899e0b76eff1e21d53a805873d88ac51c3f50",
+      "record_id": 61,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "918f872eaa5ce3efff0864264840c87b2073e5428a39afdf031103099d316768",
+      "record_id": 71,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "02f63a8333b59b99b58f26231055831fb8ae5977d1b6aaacbde828b4f71ab957",
+      "record_id": 84,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "7c5136b2cceff2bb2b9ddac164cd36131b386cd476a3e37cd005ae0cccb93bf0",
+      "record_id": 87,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "cbc4e176ce7a6356f7b865dbb7fde6600290874d15c8ee20320eafcb7f8e15fb",
+      "record_id": 99,
+      "table_name": "receipt_lines"
+    },
+    {
+      "hash": "59dc2f27e6a72bc9b4500815e27f33f0bf88bf7511b7286875731c1bd8df7ce1",
+      "record_id": 6001,
+      "table_name": "requisition_headers"
+    },
+    {
+      "hash": "8a2a29b5d81f1a0d1130aff17e2c6711c451744af8e14629bf992cb9c7a18000",
+      "record_id": 14001,
+      "table_name": "requisition_lines"
+    },
+    {
+      "hash": "5ebca2833200d25ceaa00a59d9a84846a661ade83ba4808d43c50accfff3d34c",
+      "record_id": 1,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "463cf22ff06b77a18578b3f501a197ec2a04215fa8c72f962e113b27e8bb6fbd",
+      "record_id": 4,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "2bb96baa3642e5e57bc27a66dbc1dbaaa3b00cdd751e05bbb3822cd1e526f26d",
+      "record_id": 5,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "8d455ec023c66c4a640a4ae8ecb7a579a9f408c7f9fed68767a7dd376d8b9350",
+      "record_id": 8,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "2093757eefd620770c5f8d060a13bf5083b45e725d7c3e6f9b1abc9ed042354e",
+      "record_id": 11,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "6088e5513984745b9b8ddb1d154c0c369ea163188f864d85a5461dba72275bca",
+      "record_id": 12,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "8b216985cb11e890790986f6539051ad42c11bc29aafbe306eef326d1d02ea02",
+      "record_id": 16,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "6e831656e6a61d2228e121a4af7a99cc71beac9d0b293c119c8669c892256d08",
+      "record_id": 25,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "20f0a81577f96d4539375d513d46c582b86d8715eb4761e4309522fc532cd73f",
+      "record_id": 32,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "9c9d907cc886d6fb77e53819bab0a527dfdb500538d66037aaf985cc6161afe6",
+      "record_id": 49,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "ddb306d651abc546052243e8f1e8ffbb6a5652c27749cc6be9a6873c29150a90",
+      "record_id": 56,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "8489fcb7bb71c55e0d6c6f14bdf7681f815a7828c833b2adaca6e76dd397bd72",
+      "record_id": 59,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "0eac216b665e2a59aec722d90f91ba0a4b7e93bf02c08ef9ef1c43d15c87e65e",
+      "record_id": 64,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "c44741d4b6566dbdf08c515556f1ef4d692361f45cc831d40238238ce48cee6e",
+      "record_id": 76,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "432f43c3396db084a0fbed33435ff99f0981a4e226c3176ede6f4df7281a8739",
+      "record_id": 86,
+      "table_name": "suppliers"
+    },
+    {
+      "hash": "9be0c53b1d9e2e1445441bd2587e10ae8bc39b196d6f4cbf0cbaa0d0ebfbd609",
+      "record_id": 98,
+      "table_name": "suppliers"
+    }
+  ],
+  "scenario_command_counts": {
+    "draft_invoice_edit": 7,
+    "late_business_invoice": 9,
+    "partial_payment_allocation": 1,
+    "po_status": 13,
+    "promised_date": 19,
+    "receipt_correction": 17,
+    "separately_committed_safe_delete": 1,
+    "supplier_terms": 17
+  },
+  "seed": 43
+}

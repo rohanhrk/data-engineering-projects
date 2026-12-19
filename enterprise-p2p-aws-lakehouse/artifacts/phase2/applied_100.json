@@ -1,0 +1,617 @@
+{
+  "actual_operations": 100,
+  "batch_id": "incremental-100",
+  "command_results": [
+    {
+      "command": "delete_draft_requisition_leaf",
+      "command_index": 1,
+      "result": {
+        "deleted_requisition_line_id": 14001
+      }
+    },
+    {
+      "command": "allocate_payment",
+      "command_index": 2,
+      "result": {
+        "allocation_id": 5501
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 3,
+      "result": {
+        "supplier_id": 5
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 4,
+      "result": {
+        "purchase_order_id": 90
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 5,
+      "result": {
+        "purchase_order_line_id": 98
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 6,
+      "result": {
+        "receipt_line_id": 60
+      }
+    },
+    {
+      "command": "edit_draft_invoice_line",
+      "command_index": 7,
+      "result": {
+        "invoice_id": 1040,
+        "invoice_line_id": 2080
+      }
+    },
+    {
+      "command": "create_late_draft_invoice",
+      "command_index": 8,
+      "result": {
+        "invoice_id": 6501,
+        "invoice_line_id": 13001
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 9,
+      "result": {
+        "receipt_line_id": 13
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 10,
+      "result": {
+        "purchase_order_line_id": 64
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 11,
+      "result": {
+        "supplier_id": 56
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 12,
+      "result": {
+        "receipt_line_id": 71
+      }
+    },
+    {
+      "command": "edit_draft_invoice_line",
+      "command_index": 13,
+      "result": {
+        "invoice_id": 1200,
+        "invoice_line_id": 2400
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 14,
+      "result": {
+        "purchase_order_id": 8
+      }
+    },
+    {
+      "command": "edit_draft_invoice_line",
+      "command_index": 15,
+      "result": {
+        "invoice_id": 400,
+        "invoice_line_id": 800
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 16,
+      "result": {
+        "purchase_order_id": 13
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 17,
+      "result": {
+        "supplier_id": 64
+      }
+    },
+    {
+      "command": "edit_draft_invoice_line",
+      "command_index": 18,
+      "result": {
+        "invoice_id": 1640,
+        "invoice_line_id": 3279
+      }
+    },
+    {
+      "command": "create_late_draft_invoice",
+      "command_index": 19,
+      "result": {
+        "invoice_id": 6502,
+        "invoice_line_id": 13002
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 20,
+      "result": {
+        "purchase_order_line_id": 49
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 21,
+      "result": {
+        "supplier_id": 8
+      }
+    },
+    {
+      "command": "create_late_draft_invoice",
+      "command_index": 22,
+      "result": {
+        "invoice_id": 6503,
+        "invoice_line_id": 13003
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 23,
+      "result": {
+        "purchase_order_id": 10
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 24,
+      "result": {
+        "purchase_order_line_id": 14
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 25,
+      "result": {
+        "receipt_line_id": 84
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 26,
+      "result": {
+        "receipt_line_id": 13
+      }
+    },
+    {
+      "command": "edit_draft_invoice_line",
+      "command_index": 27,
+      "result": {
+        "invoice_id": 1280,
+        "invoice_line_id": 2559
+      }
+    },
+    {
+      "command": "edit_draft_invoice_line",
+      "command_index": 28,
+      "result": {
+        "invoice_id": 1960,
+        "invoice_line_id": 3919
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 29,
+      "result": {
+        "purchase_order_id": 68
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 30,
+      "result": {
+        "receipt_line_id": 57
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 31,
+      "result": {
+        "supplier_id": 11
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 32,
+      "result": {
+        "supplier_id": 76
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 33,
+      "result": {
+        "purchase_order_id": 24
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 34,
+      "result": {
+        "receipt_line_id": 10
+      }
+    },
+    {
+      "command": "create_late_draft_invoice",
+      "command_index": 35,
+      "result": {
+        "invoice_id": 6504,
+        "invoice_line_id": 13004
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 36,
+      "result": {
+        "receipt_line_id": 39
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 37,
+      "result": {
+        "purchase_order_line_id": 100
+      }
+    },
+    {
+      "command": "create_late_draft_invoice",
+      "command_index": 38,
+      "result": {
+        "invoice_id": 6505,
+        "invoice_line_id": 13005
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 39,
+      "result": {
+        "purchase_order_line_id": 61
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 40,
+      "result": {
+        "receipt_line_id": 11
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 41,
+      "result": {
+        "purchase_order_id": 83
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 42,
+      "result": {
+        "supplier_id": 86
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 43,
+      "result": {
+        "purchase_order_line_id": 40
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 44,
+      "result": {
+        "receipt_line_id": 55
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 45,
+      "result": {
+        "purchase_order_line_id": 5
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 46,
+      "result": {
+        "supplier_id": 16
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 47,
+      "result": {
+        "receipt_line_id": 99
+      }
+    },
+    {
+      "command": "create_late_draft_invoice",
+      "command_index": 48,
+      "result": {
+        "invoice_id": 6506,
+        "invoice_line_id": 13006
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 49,
+      "result": {
+        "purchase_order_id": 92
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 50,
+      "result": {
+        "purchase_order_line_id": 34
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 51,
+      "result": {
+        "purchase_order_line_id": 44
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 52,
+      "result": {
+        "supplier_id": 5
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 53,
+      "result": {
+        "receipt_line_id": 87
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 54,
+      "result": {
+        "purchase_order_line_id": 88
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 55,
+      "result": {
+        "purchase_order_line_id": 77
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 56,
+      "result": {
+        "purchase_order_line_id": 42
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 57,
+      "result": {
+        "purchase_order_id": 24
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 58,
+      "result": {
+        "purchase_order_line_id": 25
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 59,
+      "result": {
+        "receipt_line_id": 7
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 60,
+      "result": {
+        "receipt_line_id": 39
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 61,
+      "result": {
+        "supplier_id": 25
+      }
+    },
+    {
+      "command": "create_late_draft_invoice",
+      "command_index": 62,
+      "result": {
+        "invoice_id": 6507,
+        "invoice_line_id": 13007
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 63,
+      "result": {
+        "supplier_id": 59
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 64,
+      "result": {
+        "supplier_id": 4
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 65,
+      "result": {
+        "purchase_order_line_id": 34
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 66,
+      "result": {
+        "supplier_id": 98
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 67,
+      "result": {
+        "supplier_id": 1
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 68,
+      "result": {
+        "receipt_line_id": 16
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 69,
+      "result": {
+        "purchase_order_line_id": 54
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 70,
+      "result": {
+        "purchase_order_id": 14
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 71,
+      "result": {
+        "supplier_id": 49
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 72,
+      "result": {
+        "purchase_order_id": 34
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 73,
+      "result": {
+        "purchase_order_line_id": 70
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 74,
+      "result": {
+        "supplier_id": 32
+      }
+    },
+    {
+      "command": "update_supplier_terms",
+      "command_index": 75,
+      "result": {
+        "supplier_id": 12
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 76,
+      "result": {
+        "purchase_order_line_id": 35
+      }
+    },
+    {
+      "command": "edit_draft_invoice_line",
+      "command_index": 77,
+      "result": {
+        "invoice_id": 1320,
+        "invoice_line_id": 2640
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 78,
+      "result": {
+        "receipt_line_id": 19
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 79,
+      "result": {
+        "purchase_order_id": 2
+      }
+    },
+    {
+      "command": "correct_receipt_line",
+      "command_index": 80,
+      "result": {
+        "receipt_line_id": 61
+      }
+    },
+    {
+      "command": "create_late_draft_invoice",
+      "command_index": 81,
+      "result": {
+        "invoice_id": 6508,
+        "invoice_line_id": 13008
+      }
+    },
+    {
+      "command": "update_po_status",
+      "command_index": 82,
+      "result": {
+        "purchase_order_id": 86
+      }
+    },
+    {
+      "command": "revise_promised_date",
+      "command_index": 83,
+      "result": {
+        "purchase_order_line_id": 93
+      }
+    },
+    {
+      "command": "create_late_draft_invoice",
+      "command_index": 84,
+      "result": {
+        "invoice_id": 6509,
+        "invoice_line_id": 13009
+      }
+    }
+  ],
+  "operation_counts": {
+    "D": 1,
+    "I": 19,
+    "U": 80
+  },
+  "plan_hash": "3ee5c34a5362002568b8b8dad62dc7b297c33929266f24149bfa277673831eea",
+  "replayed": false
+}

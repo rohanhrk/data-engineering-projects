@@ -1,0 +1,102 @@
+{
+  "database_version": "17.10",
+  "executed_at_utc": "2026-11-28T19:42:52.910827+00:00",
+  "financial_controls": {
+    "EUR": {
+      "ordered_net": "55075419.30",
+      "outstanding": "5716711.40",
+      "posted_allocations": "43232475.22",
+      "posted_invoice_gross": "48949186.62",
+      "posted_invoice_net": "40788717.98",
+      "settled_cash": "43621400.95",
+      "unapplied_cash": "388925.73"
+    },
+    "INR": {
+      "ordered_net": "166431199.27",
+      "outstanding": "16346467.76",
+      "posted_allocations": "116190571.60",
+      "posted_invoice_gross": "132537039.36",
+      "posted_invoice_net": "112312851.08",
+      "settled_cash": "118803798.44",
+      "unapplied_cash": "2613226.84"
+    },
+    "USD": {
+      "ordered_net": "221348377.61",
+      "outstanding": "18086223.16",
+      "posted_allocations": "142850517.57",
+      "posted_invoice_gross": "160936740.73",
+      "posted_invoice_net": "153262941.12",
+      "settled_cash": "144212763.20",
+      "unapplied_cash": "1362245.63"
+    }
+  },
+  "input_csv_reconciliation": "passed",
+  "source_fingerprints": {
+    "business_units": {
+      "rows": 8,
+      "sha256": "8e38b0f92f5d45c8bb31f88febde1f608c0b7ed59eff69ee1c4c345f93bf0783"
+    },
+    "departments": {
+      "rows": 40,
+      "sha256": "ee35e6ba33fe55e44cfd884a7ef196ef20f5a0b44fa0a2e4c133aea349363147"
+    },
+    "employees": {
+      "rows": 500,
+      "sha256": "5793ec97b9ec39b397021d63370c05d295e126961546a79c34f065671c8ea54b"
+    },
+    "invoice_headers": {
+      "rows": 6500,
+      "sha256": "e61f1ba62288b6d4dce8ca08a8b8570871a071450bcc283476140392f6b66ce0"
+    },
+    "invoice_lines": {
+      "rows": 13000,
+      "sha256": "671a8cc0bdfd3710064c4f8bed16d689293291acc7a953d95dd3ae4a907c1d94"
+    },
+    "invoice_payment_allocations": {
+      "rows": 5500,
+      "sha256": "64327d4219f94234c8f93aa2c8e1a8f96a7f2f208da170a56e863d4129ed2709"
+    },
+    "items": {
+      "rows": 1500,
+      "sha256": "0f6769f9d48e9741a8c54f1f66934b0986fa4de45c8a64debf4945c6298d8b81"
+    },
+    "payment_headers": {
+      "rows": 4500,
+      "sha256": "e0a046c2bc03b95a74843cd2fc68af985f535bc60cbc78cba436d22a20ebafca"
+    },
+    "purchase_order_headers": {
+      "rows": 5000,
+      "sha256": "b402b8ac849664117ed61af56e848b7bedda68586ef5f0069f1390e9871bbfdb"
+    },
+    "purchase_order_lines": {
+      "rows": 12000,
+      "sha256": "ff0f2929c85fae652f08f6aff3bb1849380c1bb9a8c8d68e67aa11d762f196df"
+    },
+    "receipt_headers": {
+      "rows": 6000,
+      "sha256": "9bc52fe6af2ea4fb32d73097dd6f77fb4a18d759318fb216e472510e54186420"
+    },
+    "receipt_lines": {
+      "rows": 12000,
+      "sha256": "2f5548135b8ad584e824ae9e4421d4a0174b085dc9aceeadca4c1ead4e29320d"
+    },
+    "requisition_headers": {
+      "rows": 6000,
+      "sha256": "4fb5d0269c221939eb9d340252c68c66a4c28f30b213de8bfb3dfc12032f5678"
+    },
+    "requisition_lines": {
+      "rows": 14000,
+      "sha256": "1256444ec6d6455304635440cd5cf66ef866e1d2469d5326436001700f7de1bf"
+    },
+    "suppliers": {
+      "rows": 300,
+      "sha256": "38e3ace250f28df0cc95d7417be1fa1889cc4f837ae72b8f6aad7204a555b2cf"
+    },
+    "warehouses": {
+      "rows": 24,
+      "sha256": "821b181e7ec839ecfff2909efa1543e132c915d37cb961128f0cae5bc6e6894f"
+    }
+  },
+  "source_rows": 86872,
+  "validation": "passed"
+}

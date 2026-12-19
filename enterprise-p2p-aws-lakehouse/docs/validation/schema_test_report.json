@@ -1,0 +1,12 @@
+{
+  "server_version": "17.10",
+  "schema_apply": "passed",
+  "source_tables": 16,
+  "indexes_including_pk_unique": 58,
+  "contract_columns_verified": 183,
+  "all_35_foreign_keys_indexed": true,
+  "sql_negative_cases": 21,
+  "sql_smoke": "passed",
+  "valid_reversal_totals": "zero",
+  "fixture_rows_after_rollback": 0
+}

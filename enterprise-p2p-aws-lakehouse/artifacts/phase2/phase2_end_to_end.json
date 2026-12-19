@@ -1,0 +1,69 @@
+{
+  "baseline_rows": 86872,
+  "business_tables": 16,
+  "database_version": "17.10",
+  "elapsed_seconds": 23.488,
+  "incremental_cases": [
+    {
+      "ledger_rows": 100,
+      "operation_counts": {
+        "D": 1,
+        "I": 19,
+        "U": 80
+      },
+      "operations": 100,
+      "plan_deterministic": true,
+      "plan_read_only": true,
+      "replay_no_source_change": true,
+      "source_rows_after": 86892,
+      "validation": "passed"
+    },
+    {
+      "ledger_rows": 1000,
+      "operation_counts": {
+        "D": 1,
+        "I": 169,
+        "U": 830
+      },
+      "operations": 1000,
+      "plan_deterministic": true,
+      "plan_read_only": true,
+      "replay_no_source_change": true,
+      "source_rows_after": 87062,
+      "validation": "passed"
+    }
+  ],
+  "initial_financial_controls": {
+    "EUR": {
+      "ordered_net": "55075419.30",
+      "outstanding": "5716711.40",
+      "posted_allocations": "43232475.22",
+      "posted_invoice_gross": "48949186.62",
+      "posted_invoice_net": "40788717.98",
+      "settled_cash": "43621400.95",
+      "unapplied_cash": "388925.73"
+    },
+    "INR": {
+      "ordered_net": "166431199.27",
+      "outstanding": "16346467.76",
+      "posted_allocations": "116190571.60",
+      "posted_invoice_gross": "132537039.36",
+      "posted_invoice_net": "112312851.08",
+      "settled_cash": "118803798.44",
+      "unapplied_cash": "2613226.84"
+    },
+    "USD": {
+      "ordered_net": "221348377.61",
+      "outstanding": "18086223.16",
+      "posted_allocations": "142850517.57",
+      "posted_invoice_gross": "160936740.73",
+      "posted_invoice_net": "153262941.12",
+      "settled_cash": "144212763.20",
+      "unapplied_cash": "1362245.63"
+    }
+  },
+  "input_csv_reconciliation": "passed",
+  "scope": "local PostgreSQL source; AWS DMS not exercised",
+  "sql_negative_cases_passed": 21,
+  "status": "passed"
+}

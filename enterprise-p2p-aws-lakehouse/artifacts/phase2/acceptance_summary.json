@@ -1,0 +1,21 @@
+{
+  "aws_resources_created": false,
+  "full_baseline_and_incremental_validation": "phase2_end_to_end.json",
+  "packages": {
+    "Faker": "40.63.0",
+    "psycopg": "3.3.9",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6"
+  },
+  "pytest": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 43
+  },
+  "python": "3.12.14",
+  "ruff_check": "passed",
+  "ruff_format_check": "passed",
+  "sql_negative_cases_passed": 21,
+  "status": "passed"
+}

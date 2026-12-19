@@ -1,0 +1,430 @@
+{
+  "executed_at_utc": "2026-11-28T19:43:14.230566+00:00",
+  "purpose": "Verify optional source lookup indexes using ordinary optimizer choices on the populated Phase 2 source.",
+  "read_only": true,
+  "source_mutations": false,
+  "schema_changes": false,
+  "statistics_changes": false,
+  "optimizer_overrides": [],
+  "source_config_as_of_date": "2026-11-01",
+  "measurement_note": "Single local development runs; execution times are evidence for these query shapes, not a throughput benchmark or service SLA.",
+  "queries": [
+    {
+      "name": "supplier_invoice_lookup",
+      "candidate_index": "ix_invoice_supplier_number_date",
+      "purpose": "Exact supplier/document/date lookup; intentional duplicate candidates may return more than one row.",
+      "sql": "SELECT invoice_id,status,due_date,currency_code,gross_amount FROM p2p.invoice_headers WHERE supplier_id=%s AND supplier_invoice_number=%s AND invoice_date=%s",
+      "parameters": [
+        60,
+        "SINV-0000000001",
+        "2026-03-19"
+      ],
+      "index_selected": true,
+      "used_indexes": [
+        "ix_invoice_supplier_number_date"
+      ],
+      "plan_node_types": [
+        "Index Scan"
+      ],
+      "estimated_rows": 1,
+      "actual_rows": 2,
+      "planning_time_ms": 0.11,
+      "execution_time_ms": 0.088,
+      "root_shared_hit_blocks": 8,
+      "root_shared_read_blocks": 2,
+      "explain": {
+        "Plan": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "ix_invoice_supplier_number_date",
+          "Relation Name": "invoice_headers",
+          "Alias": "invoice_headers",
+          "Startup Cost": 0.28,
+          "Total Cost": 8.3,
+          "Plan Rows": 1,
+          "Plan Width": 31,
+          "Actual Startup Time": 0.075,
+          "Actual Total Time": 0.078,
+          "Actual Rows": 2,
+          "Actual Loops": 1,
+          "Index Cond": "((supplier_id = '60'::smallint) AND ((supplier_invoice_number)::text = 'SINV-0000000001'::text) AND (invoice_date = '2026-03-19'::date))",
+          "Rows Removed by Index Recheck": 0,
+          "Shared Hit Blocks": 8,
+          "Shared Read Blocks": 2,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning": {
+          "Shared Hit Blocks": 18,
+          "Shared Read Blocks": 5,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.11,
+        "Triggers": [],
+        "Execution Time": 0.088
+      }
+    },
+    {
+      "name": "business_unit_posted_invoice_due_bucket",
+      "candidate_index": "ix_invoice_bu_status_due",
+      "purpose": "Posted invoice header candidates 31 through 60 days past due at the configured date; outstanding balances require separate allocation reconciliation.",
+      "sql": "SELECT invoice_id,supplier_id,due_date,currency_code,gross_amount FROM p2p.invoice_headers WHERE business_unit_id=%s AND status='POSTED' AND due_date >= %s AND due_date <= %s",
+      "parameters": [
+        4,
+        "2026-09-02",
+        "2026-10-01"
+      ],
+      "index_selected": true,
+      "used_indexes": [
+        "ix_invoice_bu_status_due"
+      ],
+      "plan_node_types": [
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan"
+      ],
+      "estimated_rows": 80,
+      "actual_rows": 71,
+      "planning_time_ms": 0.061,
+      "execution_time_ms": 0.471,
+      "root_shared_hit_blocks": 55,
+      "root_shared_read_blocks": 2,
+      "explain": {
+        "Plan": {
+          "Node Type": "Bitmap Heap Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "invoice_headers",
+          "Alias": "invoice_headers",
+          "Startup Cost": 5.5,
+          "Total Cost": 172.57,
+          "Plan Rows": 80,
+          "Plan Width": 32,
+          "Actual Startup Time": 0.345,
+          "Actual Total Time": 0.397,
+          "Actual Rows": 71,
+          "Actual Loops": 1,
+          "Recheck Cond": "((business_unit_id = '4'::smallint) AND ((status)::text = 'POSTED'::text) AND (due_date >= '2026-09-02'::date) AND (due_date <= '2026-10-01'::date))",
+          "Rows Removed by Index Recheck": 0,
+          "Exact Heap Blocks": 55,
+          "Lossy Heap Blocks": 0,
+          "Shared Hit Blocks": 55,
+          "Shared Read Blocks": 2,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Index Name": "ix_invoice_bu_status_due",
+              "Startup Cost": 0.0,
+              "Total Cost": 5.48,
+              "Plan Rows": 80,
+              "Plan Width": 0,
+              "Actual Startup Time": 0.335,
+              "Actual Total Time": 0.335,
+              "Actual Rows": 71,
+              "Actual Loops": 1,
+              "Index Cond": "((business_unit_id = '4'::smallint) AND ((status)::text = 'POSTED'::text) AND (due_date >= '2026-09-02'::date) AND (due_date <= '2026-10-01'::date))",
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 2,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 11,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.061,
+        "Triggers": [],
+        "Execution Time": 0.471
+      }
+    },
+    {
+      "name": "business_unit_purchase_order_date_lookup",
+      "candidate_index": "ix_po_bu_ordered_at",
+      "purpose": "One business unit and a 30-day UTC window ending just after its latest actual source order; ensures a populated selective probe.",
+      "sql": "SELECT purchase_order_id,supplier_id,ordered_at,status FROM p2p.purchase_order_headers WHERE business_unit_id=%s AND ordered_at >= %s AND ordered_at < %s",
+      "parameters": [
+        4,
+        "2026-08-03T00:00:00+00:00",
+        "2026-09-02T00:00:00+00:00"
+      ],
+      "index_selected": true,
+      "used_indexes": [
+        "ix_po_bu_ordered_at"
+      ],
+      "plan_node_types": [
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan"
+      ],
+      "estimated_rows": 71,
+      "actual_rows": 69,
+      "planning_time_ms": 0.07,
+      "execution_time_ms": 0.078,
+      "root_shared_hit_blocks": 53,
+      "root_shared_read_blocks": 0,
+      "explain": {
+        "Plan": {
+          "Node Type": "Bitmap Heap Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "purchase_order_headers",
+          "Alias": "purchase_order_headers",
+          "Startup Cost": 5.19,
+          "Total Cost": 119.31,
+          "Plan Rows": 71,
+          "Plan Width": 29,
+          "Actual Startup Time": 0.022,
+          "Actual Total Time": 0.066,
+          "Actual Rows": 69,
+          "Actual Loops": 1,
+          "Recheck Cond": "((business_unit_id = '4'::smallint) AND (ordered_at >= '2026-08-03 00:00:00+00'::timestamp with time zone) AND (ordered_at < '2026-09-02 00:00:00+00'::timestamp with time zone))",
+          "Rows Removed by Index Recheck": 0,
+          "Exact Heap Blocks": 51,
+          "Lossy Heap Blocks": 0,
+          "Shared Hit Blocks": 53,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Index Name": "ix_po_bu_ordered_at",
+              "Startup Cost": 0.0,
+              "Total Cost": 5.17,
+              "Plan Rows": 71,
+              "Plan Width": 0,
+              "Actual Startup Time": 0.013,
+              "Actual Total Time": 0.013,
+              "Actual Rows": 69,
+              "Actual Loops": 1,
+              "Index Cond": "((business_unit_id = '4'::smallint) AND (ordered_at >= '2026-08-03 00:00:00+00'::timestamp with time zone) AND (ordered_at < '2026-09-02 00:00:00+00'::timestamp with time zone))",
+              "Shared Hit Blocks": 2,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 11,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.07,
+        "Triggers": [],
+        "Execution Time": 0.078
+      },
+      "executed_at_utc": "2026-11-28T19:43:44.445951+00:00"
+    },
+    {
+      "name": "business_unit_payment_date_lookup",
+      "candidate_index": "ix_payment_bu_payment_date",
+      "purpose": "One business unit and a bounded payment business-date window.",
+      "sql": "SELECT payment_id,supplier_id,payment_date,payment_amount,status FROM p2p.payment_headers WHERE business_unit_id=%s AND payment_date >= %s AND payment_date <= %s",
+      "parameters": [
+        4,
+        "2026-10-02",
+        "2026-11-01"
+      ],
+      "index_selected": true,
+      "used_indexes": [
+        "ix_payment_bu_payment_date"
+      ],
+      "plan_node_types": [
+        "Index Scan"
+      ],
+      "estimated_rows": 41,
+      "actual_rows": 26,
+      "planning_time_ms": 0.073,
+      "execution_time_ms": 0.394,
+      "root_shared_hit_blocks": 11,
+      "root_shared_read_blocks": 2,
+      "explain": {
+        "Plan": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "ix_payment_bu_payment_date",
+          "Relation Name": "payment_headers",
+          "Alias": "payment_headers",
+          "Startup Cost": 0.28,
+          "Total Cost": 77.63,
+          "Plan Rows": 41,
+          "Plan Width": 35,
+          "Actual Startup Time": 0.37,
+          "Actual Total Time": 0.385,
+          "Actual Rows": 26,
+          "Actual Loops": 1,
+          "Index Cond": "((business_unit_id = '4'::smallint) AND (payment_date >= '2026-10-02'::date) AND (payment_date <= '2026-11-01'::date))",
+          "Rows Removed by Index Recheck": 0,
+          "Shared Hit Blocks": 11,
+          "Shared Read Blocks": 2,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning": {
+          "Shared Hit Blocks": 9,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.073,
+        "Triggers": [],
+        "Execution Time": 0.394
+      }
+    },
+    {
+      "name": "invoice_posted_allocation_time_lookup",
+      "candidate_index": "ix_allocation_invoice_status_at",
+      "purpose": "Posted allocations for one invoice within one actual allocation UTC day.",
+      "sql": "SELECT allocation_id,payment_id,allocated_at,direction,allocated_amount FROM p2p.invoice_payment_allocations WHERE invoice_id=%s AND status='POSTED' AND allocated_at >= %s AND allocated_at < %s",
+      "parameters": [
+        8,
+        "2026-03-06T00:00:00+00:00",
+        "2026-03-07T00:00:00+00:00"
+      ],
+      "index_selected": true,
+      "used_indexes": [
+        "ix_allocation_invoice_status_at"
+      ],
+      "plan_node_types": [
+        "Index Scan"
+      ],
+      "estimated_rows": 1,
+      "actual_rows": 2,
+      "planning_time_ms": 0.07,
+      "execution_time_ms": 0.072,
+      "root_shared_hit_blocks": 1,
+      "root_shared_read_blocks": 2,
+      "explain": {
+        "Plan": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "ix_allocation_invoice_status_at",
+          "Relation Name": "invoice_payment_allocations",
+          "Alias": "invoice_payment_allocations",
+          "Startup Cost": 0.28,
+          "Total Cost": 8.31,
+          "Plan Rows": 1,
+          "Plan Width": 34,
+          "Actual Startup Time": 0.064,
+          "Actual Total Time": 0.065,
+          "Actual Rows": 2,
+          "Actual Loops": 1,
+          "Index Cond": "((invoice_id = '8'::smallint) AND ((status)::text = 'POSTED'::text) AND (allocated_at >= '2026-03-06 00:00:00+00'::timestamp with time zone) AND (allocated_at < '2026-03-07 00:00:00+00'::timestamp with time zone))",
+          "Rows Removed by Index Recheck": 0,
+          "Shared Hit Blocks": 1,
+          "Shared Read Blocks": 2,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning": {
+          "Shared Hit Blocks": 6,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.07,
+        "Triggers": [],
+        "Execution Time": 0.072
+      }
+    }
+  ],
+  "postgresql_version": "17.10",
+  "source_table_rows": {
+    "invoice_headers": 6500,
+    "purchase_order_headers": 5000,
+    "payment_headers": 4500,
+    "invoice_payment_allocations": 5500
+  },
+  "po_probe_note": "The configured most-recent calendar window had no POs; the PO lookup alone was repeated against a populated window anchored to the latest actual order. No optimizer or statistics changes."
+}
