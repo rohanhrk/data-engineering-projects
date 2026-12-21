@@ -1,0 +1,31 @@
+{
+  "catalog_name": "flight_analytics_dev",
+  "source_schema_name": "silver",
+  "target_schema_name": "GOLD",
+  "entities": {
+    "airports": {
+      "source_table_name": "airports_cdc",
+      "target_table_name": "dim_airports",
+      "business_columns": ["airport_id", "airport_name", "city", "country", "_processed_at"],
+      "cdc_column": "_processed_at",
+      "surrogate_key_column": "dim_airport_sk",
+      "joining_conditions": ["airport_id"]
+    },
+    "passengers": {
+      "source_table_name": "passengers_cdc",
+      "target_table_name": "dim_passengers",
+      "business_columns": ["passenger_id", "name", "gender", "nationality", "_processed_at"],
+      "cdc_column": "_processed_at",
+      "surrogate_key_column": "dim_passenger_sk",
+      "joining_conditions": ["passenger_id"]
+    },
+    "flights": {
+      "source_table_name": "flights_cdc",
+      "target_table_name": "dim_flights",
+      "business_columns": ["flight_id", "airline", "origin", "destination", "flight_date", "_processed_at"],
+      "cdc_column": "_processed_at",
+      "surrogate_key_column": "dim_flight_sk",
+      "joining_conditions": ["flight_id"]
+    }
+  }
+}
